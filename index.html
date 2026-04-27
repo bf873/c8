@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio</title>
+
+<style>
+:root{
+  --bg:#0a0a0a;
+  --fg:#f2f2f2;
+  --muted:#777;
+  --accent:#ffffff;
+  --grid:rgba(255,255,255,0.04);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family: Helvetica, Arial, sans-serif;
+  overflow-x:hidden;
+}
+
+body{
+  cursor:none;
+}
+
+/* cursor */
+.cursor{
+  position:fixed;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:white;
+  pointer-events:none;
+  z-index:1000;
+  transform:translate(-50%,-50%);
+}
+
+/* grid overlay */
+.grid{
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+  background-size:60px 60px;
+  z-index:0;
+}
+
+/* container */
+.wrap{
+  position:relative;
+  z-index:2;
+}
+
+/* massive type */
+.block{
+  min-height:120vh;
+  display:flex;
+  align-items:center;
+  padding:10vw;
+  position:relative;
+}
+
+h1{
+  font-size:clamp(3rem,10vw,10rem);
+  line-height:0.9;
+  letter-spacing:-0.04em;
+  font-weight:600;
+}
+
+p{
+  max-width:500px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+}
+
+/* split text */
+.split span{
+  display:inline-block;
+  transform:translateY(120%);
+  transition:transform 0.8s cubic-bezier(.2,1,.2,1);
+}
+
+.reveal .split span{
+  transform:translateY(0);
+}
+
+/* morph sections */
+.morph{
+  position:relative;
+  overflow:hidden;
+}
+
+.morph::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at center, rgba(255,255,255,0.08), transparent 60%);
+  opacity:0;
+  transition:opacity 1s ease;
+}
+
+.morph.active::before{
+  opacity:1;
+}
+
+/* services grid */
+.services{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  width:100%;
+  margin-top:60px;
+}
+
+.service{
+  border:1px solid rgba(255,255,255,0.08);
+  padding:40px;
+  min-height:180px;
+  position:relative;
+  overflow:hidden;
+}
+
+.service span{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.service strong{
+  display:block;
+  margin-top:10px;
+  font-size:18px;
+}
+
+.service::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:white;
+  transform:translateY(100%);
+  transition:transform 0.4s ease;
+}
+
+.service:hover::after{
+  transform:translateY(0);
+}
+
+.service:hover *{
+  color:black;
+  position:relative;
+  z-index:2;
+}
+
+/* CTA */
+.cta{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  flex-direction:column;
+}
+
+.cta h2{
+  font-size:clamp(2rem,5vw,4rem);
+  margin-bottom:20px;
+}
+
+.cta p{
+  margin-bottom:40px;
+}
+
+.cta a{
+  font-size:18px;
+  text-decoration:none;
+  border:1px solid white;
+  padding:16px 40px;
+  transition:all 0.3s ease;
+}
+
+.cta a:hover{
+  background:white;
+  color:black;
+}
+
+/* scroll distortion */
+.distort{
+  transform:scale(1);
+  transition:transform 1s cubic-bezier(.2,1,.2,1);
+}
+
+.distort.active{
+  transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+<div class="grid"></div>
+
+<div class="wrap">
+
+<section class="block morph distort">
+  <h1 class="split">Precision<br>over<br>volume</h1>
+</section>
+
+<section class="block morph">
+  <div>
+    <h1 class="split">Built to<br>filter</h1>
+    <p>Not designed for attention. Designed for selection.</p>
+  </div>
+</section>
+
+<section class="block morph distort">
+  <div>
+    <h1 class="split">Capability<br>defined<br>quietly</h1>
+
+    <div class="services">
+      <div class="service">
+        <span>01</span>
+        <strong>System Design</strong>
+      </div>
+      <div class="service">
+        <span>02</span>
+        <strong>Conversion Engineering</strong>
+      </div>
+      <div class="service">
+        <span>03</span>
+        <strong>Interface Direction</strong>
+      </div>
+      <div class="service">
+        <span>04</span>
+        <strong>Brand Control</strong>
+      </div>
+      <div class="service">
+        <span>05</span>
+        <strong>Motion Systems</strong>
+      </div>
+      <div class="service">
+        <span>06</span>
+        <strong>Private Workflows</strong>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="block morph">
+  <div>
+    <h1 class="split">Everything<br>intentional</h1>
+    <p>Every interaction reduces noise. Every surface carries weight.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Engage directly</h2>
+  <p>Serious inquiries only.</p>
+  <a href="mailto:studio@email.com">studio@email.com</a>
+</section>
+
+</div>
+
+<script>
+/* cursor */
+const cursor = document.querySelector('.cursor');
+window.addEventListener('mousemove', e=>{
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+
+/* split text */
+document.querySelectorAll('.split').forEach(el=>{
+  const text = el.innerText;
+  el.innerHTML = '';
+  text.split('').forEach(char=>{
+    const span = document.createElement('span');
+    span.innerText = char;
+    el.appendChild(span);
+  });
+});
+
+/* observer */
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('reveal','active');
+    }
+  });
+},{threshold:0.3});
+
+document.querySelectorAll('.block, .morph, .distort').forEach(el=>{
+  observer.observe(el);
+});
+
+/* scroll weight */
+let lastY = window.scrollY;
+function loop(){
+  const currentY = window.scrollY;
+  const diff = currentY - lastY;
+  document.body.style.transform = `skewY(${diff * 0.002}deg)`;
+  lastY = currentY;
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+
+</body>
+</html>
